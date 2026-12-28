@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Call AI" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" href="/static/icon.svg" />
+  <title>AI Call Assistant Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name" id="sidebarAssistantName">Aria</div>
+          <div class="brand-sub">AI Call Assistant</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="inbox">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+          <span>Calls Inbox</span>
+          <span class="nav-badge hidden" id="unreadBadge">0</span>
+        </button>
+        <button class="nav-item" data-tab="simulator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+          <span>Test Simulator</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </button>
+        <button class="nav-item" data-tab="setup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Phone Setup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="aiStatusPill">
+          <span class="dot"></span>
+          <span id="aiStatusText">Checking...</span>
+        </div>
+        <div class="sidebar-note">Multilingual auto-detect enabled</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Calls Inbox</h1>
+          <p class="subtitle" id="pageSubtitle">Messages and transcripts captured while you were away</p>
+        </div>
+        <div class="topbar-controls">
+          <label class="mode-control" for="quickModeSelect">
+            <span class="mode-dot" id="quickModeDot"></span>
+            <select id="quickModeSelect" aria-label="Availability mode">
+              <option value="unavailable">Unavailable (AI Answers)</option>
+              <option value="meeting">In a Meeting</option>
+              <option value="driving">Driving</option>
+              <option value="sleep">Sleeping / DND</option>
+              <option value="available">Available</option>
+            </select>
+          </label>
+          <button class="btn btn-primary hidden" id="installAppBtn" title="Install app on your phone">
+            Install App
+          </button>
+          <button class="btn btn-ghost" id="refreshBtn" title="Refresh calls">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB: INBOX -->
+      <section class="tab-panel active" id="tab-inbox">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Calls</span>
+            <span class="stat-value" id="statTotal">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Unread Messages</span>
+            <span class="stat-value accent" id="statUnread">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Urgent / High</span>
+            <span class="stat-value danger" id="statUrgent">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Today</span>
+            <span class="stat-value" id="statToday">0</span>
+          </div>
+        </div>
+
+        <div class="inbox-layout">
+          <div class="calls-pane card">
+            <div class="pane-toolbar">
+              <input type="search" id="searchInput" class="input" placeholder="Search caller, number, message, language..." />
+              <div class="filter-chips">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="unread">Unread</button>
+                <button class="chip" data-filter="urgent">Urgent</button>
+              </div>
+            </div>
+            <div class="calls-list" id="callsList">
+              <div class="empty-state">No calls yet. Try the <strong>Test Simulator</strong> tab to see your assistant in action!</div>
+            </div>
+          </div>
+
+          <div class="detail-pane card" id="detailPane">
+            <div class="empty-state center">
+              <p>Select a call to view the AI summary and full transcript.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SIMULATOR -->
+      <section class="tab-panel" id="tab-simulator">
+        <div class="sim-layout">
+          <div class="card sim-main">
+            <div class="sim-header">
+              <div>
+                <h3>Live Call Simulator</h3>
+                <p class="muted">Test how your AI assistant greets callers and auto-detects languages before connecting a phone number.</p>
+              </div>
+              <div class="sim-header-actions">
+                <input type="text" id="simCallerNumber" class="input input-sm" value="+919800000000" aria-label="Simulated caller number" />
+                <button class="btn btn-primary" id="simStartBtn">Start Call</button>
+                <button class="btn btn-danger hidden" id="simEndBtn">End Call</button>
+              </div>
+            </div>
+
+            <div class="sim-voice-bar">
+              <label class="toggle-inline">
+                <input type="checkbox" id="simAutoSpeak" />
+                <span>Speak AI replies aloud (browser voice)</span>
+              </label>
+              <span class="badge badge-neutral" id="simLangBadge">Language: Auto-detect</span>
+              <span class="badge badge-warn hidden" id="simDemoBadge">Demo mode (no GEMINI_API_KEY)</span>
+            </div>
+
+            <div class="chat-window" id="simChatWindow">
+              <div class="empty-state center">
+                <p>Click <strong>Start Call</strong> to simulate an incoming phone call.</p>
+                <p class="muted small">Try speaking or typing in English, Hindi, Hinglish, Marathi, Spanish, or any other language.</p>
+              </div>
+            </div>
+
+            <div class="sim-samples">
+              <span class="muted small">Quick try:</span>
+              <button class="chip" data-sample="Hi, this is Rahul from the office. Can you tell Piyush I moved tomorrow's review to 4 PM?">English</button>
+              <button class="chip" data-sample="Namaste, main Amit bol raha hoon. Mujhe zaroori kaam se baat karni thi, shaam 6 baje call back kar dena.">Hinglish</button>
+              <button class="chip" data-sample="नमस्ते, मैं नेहा बोल रही हूँ। कल सुबह 10 बजे मीटिंग के बारे में बताना था।">Hindi</button>
+              <button class="chip" data-sample="Hola, soy Carlos. Por favor dile que ya envié los documentos por correo.">Spanish</button>
+            </div>
+
+            <form class="sim-composer" id="simForm">
+              <button type="button" class="btn btn-ghost icon-btn" id="simMicBtn" title="Speak with microphone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+              </button>
+              <input type="text" id="simInput" class="input" placeholder="Start a call first, then speak or type as the caller..." disabled />
+              <button type="submit" class="btn btn-primary" id="simSendBtn" disabled>Send</button>
+            </form>
+          </div>
+
+          <div class="card sim-side">
+            <h3>Captured Message Preview</h3>
+            <p class="muted small">Updates live when the assistant calls <code>save_message</code> or when the call ends.</p>
+            <div id="simSummaryPreview" class="summary-box">
+              <p class="muted small">No message captured yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section class="tab-panel" id="tab-settings">
+        <form class="card settings-form" id="settingsForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="setOwnerName">Your Name</label>
+              <input type="text" id="setOwnerName" class="input" required />
+            </div>
+            <div class="field">
+              <label for="setAssistantName">Assistant Name</label>
+              <input type="text" id="setAssistantName" class="input" required />
+            </div>
+            <div class="field">
+              <label for="setMode">Default Availability Mode</label>
+              <select id="setMode" class="input">
+                <option value="unavailable">Unavailable (AI Answers)</option>
+                <option value="meeting">In a Meeting</option>
+                <option value="driving">Driving</option>
+                <option value="sleep">Sleeping / DND</option>
+                <option value="available">Available</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="setVoice">AI Voice (Gemini Live)</label>
+              <select id="setVoice" class="input">
+                <option value="Aoede">Aoede (Warm, natural)</option>
+                <option value="Kore">Kore (Calm, clear)</option>
+                <option value="Puck">Puck (Upbeat, friendly)</option>
+                <option value="Charon">Charon (Deep, steady)</option>
+                <option value="Fenrir">Fenrir (Confident)</option>
+                <option value="Leda">Leda (Gentle)</option>
+                <option value="Orus">Orus (Balanced)</option>
+                <option value="Zephyr">Zephyr (Bright)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="setAwayReason">Away Reason (shared politely when callers ask)</label>
+              <input type="text" id="setAwayReason" class="input" placeholder="e.g., I am in a meeting until 5 PM." />
+            </div>
+            <div class="field">
+              <label for="setReturnTime">Expected Return Time</label>
+              <input type="text" id="setReturnTime" class="input" placeholder="e.g., after 6 PM today" />
+            </div>
+            <div class="field">
+              <label for="setMaxSeconds">Max Call Duration (seconds)</label>
+              <input type="number" id="setMaxSeconds" class="input" min="30" max="600" />
+            </div>
+            <div class="field full">
+              <label for="setGreetingHint">Personality & Greeting Style</label>
+              <textarea id="setGreetingHint" class="input" rows="2" placeholder="Warm, concise, polite, and natural on the phone."></textarea>
+            </div>
+            <div class="field">
+              <label for="setOwnerPhone">Your Real Phone Number (E.164)</label>
+              <input type="text" id="setOwnerPhone" class="input" placeholder="+919876543210" />
+            </div>
+            <div class="field checkbox-field">
+              <label class="toggle-inline">
+                <input type="checkbox" id="setForwardWhenAvail" />
+                <span>Ring my real phone when mode is "Available"</span>
+              </label>
+              <small class="muted">Leave OFF if your real SIM forwards calls to this virtual number (avoids call-forwarding loops).</small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <span class="save-msg" id="settingsSaveMsg"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB: PHONE SETUP -->
+      <section class="tab-panel" id="tab-setup">
+        <div class="setup-grid">
+          <div class="card">
+            <h3>1. Webhook & Stream URLs</h3>
+            <p class="muted small">When running locally, expose port 8000 with <code>ngrok http 8000</code> and set <code>PUBLIC_BASE_URL</code> in <code>.env</code>.</p>
+            <div class="url-list" id="webhookUrls">
+              <div class="empty-state">Loading URLs...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Android Call Forwarding (India)</h3>
+            <p class="muted small">Choose your SIM network, enter your virtual Exotel/Twilio number, and tap <strong>Dial</strong> directly on your Android phone (or copy the code).</p>
+            <div class="filter-chips" id="carrierChips" style="margin: 12px 0;">
+              <button type="button" class="chip active" data-carrier="gsm">Airtel / Vi / BSNL</button>
+              <button type="button" class="chip" data-carrier="jio">Reliance Jio</button>
+            </div>
+            <div class="field" style="margin-bottom: 14px;">
+              <label for="virtualNumberInput">Your Virtual Number (10 digits for India)</label>
+              <input type="text" id="virtualNumberInput" class="input" placeholder="e.g., 02212345678 or 9876543210" />
+            </div>
+            <div class="code-list" id="forwardingCodes"></div>
+            <p class="muted small" style="margin-top: 12px;">You can also configure this in Android: <strong>Phone App → ⋮ Settings → Calling Accounts → Call Forwarding</strong>. Full steps in <code>MOBILE_SETUP_GUIDE.md</code>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Optional Auth Modal -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal card">
+      <h3>Dashboard API Key Required</h3>
+      <p class="muted small">Enter the <code>DASHBOARD_API_KEY</code> configured in your <code>.env</code> file.</p>
+      <input type="password" id="authKeyInput" class="input" placeholder="API Key" />
+      <button class="btn btn-primary" id="authSaveBtn">Unlock</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
